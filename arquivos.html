@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquivos - Allinone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+<body>
+  <div class="container">
+    <nav id="leftSidebar">
+      <div id="sidebar_content">
+        <div id="user">
+          <img src="AI (2) (1).jpg" id="user_avatar" alt="Avatar">
+          <p id="user_infos">
+            <span class="item-description"></span>
+          </p>
+        </div>
+        <ul id="side_items">
+          <li class="side-item"><a href="index.html"><i class="fa-solid fa-comments"></i><span class="item-description">Bate-papo</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-microphone"></i><span class="item-description">Voz</span></a></li>
+          <li class="side-item active"><a href="arquivos.html"><i class="fa-solid fa-volume-high"></i><span class="item-description">Arquivos</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-list-check"></i><span class="item-description">Tarefas</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-project-diagram"></i><span class="item-description">Projetos</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-history"></i><span class="item-description">Históricos</span></a></li>
+        </ul>
+        <button id="open_btn">
+          <i id="open_btn_icon" class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div id="logout">
+        <button id="logout_btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="item-description">Logout</span>
+        </button>
+      </div>
+    </nav>
+
+    <header>
+      <h1><i class="fa-solid fa-volume-high"></i> Gerenciador de Arquivos</h1>
+      <button id="toggleSidebar" class="sidebar-toggle">
+        <span class="material-symbols-outlined">tune</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <div class="search-container">
+        <div class="search-bar">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="searchFiles" placeholder="Pesquisar arquivos...">
+        </div>
+      </div>
+      <div class="file-area">
+        <div class="script-builder">
+          <h2>Gerador de fala</h2>
+          <div class="style-instructions">
+            <label for="styleInstructions">Instruções de estilo</label>
+            <textarea id="styleInstructions" placeholder="Leia em um tom quente e acolhedor."></textarea>
+          </div>
+
+
+
+          <div id="dialogContainer">
+            <div class="dialog-box">
+              <div class="speaker-input">
+                <label for="speaker1Text">Speaker 1:</label>
+                <input type="text" id="speaker1Text" value="Olá! Estamos empolgados em mostrar nossas capacidades nativas de fala">
+              </div>
+              <div class="speaker-input speaker2-dialog" style="display: none;">
+                <label for="speaker2Text">Speaker 2:</label>
+                <input type="text" id="speaker2Text" value="Onde você pode direcionar uma voz, criar um diálogo realista e muito mais.">
+              </div>
+            </div>
+          </div>
+
+          <div id="audioSimulation" style="display: none;">
+            <div class="audio-player">
+              <div class="audio-controls">
+                <button class="play-pause-btn" id="playPauseBtn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <div class="progress-bar">
+                  <div class="progress" id="progress"></div>
+                </div>
+                <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-container">
+            <button onclick="runScript()" class="run-button">
+              <i class="fa-solid fa-cog"></i>
+              Gerar
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="sidebar" id="sidebar">
+      <button class="close-btn" id="closeSidebar">✕</button>
+      <div class="scrollable-area">
+        <h2> IA Neural Voice Studio</h2>
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 10px; border-radius: 8px; margin-bottom: 20px; color: white; text-align: center; font-size: 12px;">
+           Tecnologia de Voz Neural Avançada
+        </div>
+
+        
+        <div class="settings-item">
+          <label for="modelSelect"> Modelo Neural TTS</label>
+          <select id="modelSelect">
+            <option value="neural-pro">Neural Pro (Recomendado)</option>
+            <option value="neural-standard">Neural Standard</option>
+            <option value="neural-premium">Neural Premium</option>
+            <option value="google-cloud">Google Cloud Neural</option>
+          </select>
+        </div>
+        
+        <div class="settings-item">
+          <label for="apiKey"> Chave da API</label>
+          <input type="password" id="apiKey" placeholder="Cole sua chave de API aqui" style="width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; font-size: 12px;">
+          <small style="color: #666; font-size: 11px;">Necessário para Google Cloud TTS</small>
+        </div>
+
+       
+        <div class="settings-item">
+          <label> Modo de Produção</label>
+          <div class="mode-buttons">
+            <button id="singleSpeakerBtn" class="active"> Mono Speaker</button>
+            <button id="multiSpeakerBtn"> Multi Speaker</button>
+          </div>
+        </div>
+        
+        <div class="settings-item">
+          <label> Qualidade de Áudio</label>
+          <select id="audioQuality">
+            <option value="high">Alta Qualidade (48kHz)</option>
+            <option value="standard" selected>Padrão (44.1kHz)</option>
+            <option value="compressed">Comprimido (22kHz)</option>
+          </select>
+        </div>
+
+        
+        <div class="settings-item">
+          <label> Velocidade Neural</label>
+          <input type="range" id="tempSlider" min="0.5" max="2.0" step="0.05" value="1.15">
+          <span id="tempValue">1.15x</span>
+          <small style="color: #666; font-size: 12px;">Controla a velocidade da síntese neural</small>
+        </div>
+
+        
+        <div class="settings-item">
+          <h3> Vozes Neurais Avançadas</h3>
+          <div class="voice-settings">
+            <div class="speaker-settings">
+              <div class="settings-item">
+                <label for="speaker1Name"> Nome do Speaker</label>
+                <input type="text" id="speaker1Name" value="Neural Speaker 1" placeholder="Ex: Assistente Virtual">
+              </div>
+              <div class="settings-item">
+                <label for="speaker1Voice"> Voz Neural</label>
+                <select id="speaker1Voice">
+                  <option value="zephiro"> Zéfiro (Masculino Profissional)</option>
+                  <option value="lara"> Lara (Feminino Suave)</option>
+                  <option value="ricardo"> Ricardo (Masculino Grave)</option>
+                  <option value="disco"> Disco (Feminino Energético)</option>
+                </select>
+              </div>
+              <div class="settings-item">
+                <label for="emotionControl"> Controle Emocional Neural</label>
+                <select id="emotionControl">
+                  <option value="neutral">😐 Neutro - Voz natural e equilibrada</option>
+                  <option value="happy">😄 Alegre - Tom otimista e animado</option>
+                  <option value="excited">🤩 Empolgado - Energia e entusiasmo</option>
+                  <option value="calm">😌 Calmo - Relaxado e tranquilo</option>
+                  <option value="energetic">⚡ Energético - Vibrante e dinâmico</option>
+                  <option value="sad">😢 Triste - Melancólico e emotivo</option>
+                  <option value="angry">😠 Irritado - Intenso e firme</option>
+                  <option value="romantic">😍 Romântico - Suave e apaixonado</option>
+                  <option value="mysterious">😏 Misterioso - Enigmático e intrigante</option>
+                  <option value="confident">😎 Confiante - Seguro e determinado</option>
+                  <option value="dramatic">🎬 Dramático - Teatral e expressivo</option>
+                  <option value="whisper">🤫 Sussurro - Íntimo e discreto</option>
+                  <option value="authoritative">👑 Autoritário - Formal e respeitoso</option>
+                  <option value="playful">🎈 Brincalhão - Divertido e descontraído</option>
+                  <option value="melancholic">🌧️ Melancólico - Nostálgico e reflexivo</option>
+                </select>
+                <div style="margin-top: 8px; padding: 8px; background: #f0f8ff; border-radius: 4px; font-size: 11px; color: #666;">
+                  💡 <span id="emotionDescription">Voz natural e equilibrada</span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="speaker-settings" id="speaker2Settings" style="display: none;">
+              <div class="settings-item">
+                <label for="speaker2Name"> Nome do Speaker 2</label>
+                <input type="text" id="speaker2Name" value="Neural Speaker 2" placeholder="Ex: Narrador">
+              </div>
+              <div class="settings-item">
+                <label for="speaker2Voice"> Voz Neural 2</label>
+                <select id="speaker2Voice">
+                  <option value="disco"> Disco (Feminino Energético)</option>
+                  <option value="zephiro"> Zéfiro (Masculino Profissional)</option>
+                  <option value="lara"> Lara (Feminino Suave)</option>
+                  <option value="ricardo"> Ricardo (Masculino Grave)</option>
+                </select>
+              </div>
+              <div class="settings-item">
+                <label for="emotion2Control">🎭 Emoção Speaker 2</label>
+                <select id="emotion2Control">
+                  <option value="neutral">😐 Neutro - Voz natural e equilibrada</option>
+                  <option value="happy">😄 Alegre - Tom otimista e animado</option>
+                  <option value="excited">🤩 Empolgado - Energia e entusiasmo</option>
+                  <option value="calm">😌 Calmo - Relaxado e tranquilo</option>
+                  <option value="energetic">⚡ Energético - Vibrante e dinâmico</option>
+                  <option value="sad">😢 Triste - Melancólico e emotivo</option>
+                  <option value="angry">😠 Irritado - Intenso e firme</option>
+                  <option value="romantic">😍 Romântico - Suave e apaixonado</option>
+                  <option value="mysterious">😏 Misterioso - Enigmático e intrigante</option>
+                  <option value="confident">😎 Confiante - Seguro e determinado</option>
+                  <option value="dramatic">🎬 Dramático - Teatral e expressivo</option>
+                  <option value="whisper">🤫 Sussurro - Íntimo e discreto</option>
+                  <option value="authoritative">👑 Autoritário - Formal e respeitoso</option>
+                  <option value="playful">🎈 Brincalhão - Divertido e descontraído</option>
+                  <option value="melancholic">🌧️ Melancólico - Nostálgico e reflexivo</option>
+                </select>
+              </div>
+</option>
+                  <option value="happy"> Alegre (Otimista)</option>
+                  <option value="excited"> Empolgado (Entusiasmado)</option>
+                  <option value="calm"> Calmo (Relaxado)</option>
+                  <option value="energetic"> Energético (Vibrante)</option>
+                  <option value="sad"> Triste (Melancólico)</option>
+                  <option value="angry"> Irritado (Intenso)</option>
+                  <option value="romantic"> Romântico (Apaixonado)</option>
+                  <option value="mysterious"> Misterioso (Enigmático)</option>
+                  <option value="confident"> Confiante (Seguro)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: Arial, sans-serif;
+      background: #e3e9f7;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+   
+    #leftSidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #ffffff;
+      height: 100vh;
+      border-radius: 0px 18px 18px 0px;
+      transition: all .5s;
+      min-width: 82px;
+      z-index: 2;
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding: 12px 0;
+    }
+
+    #sidebar_content {
+      padding: 12px;
+    }
+
+    #user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    #user_avatar {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    #user_infos {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #side_items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .side-item {
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .side-item.active {
+      background-color: #4f46e5;
+    }
+
+    .side-item:hover:not(.active),
+    #logout_btn:hover {
+      background-color: #e3e9f7;
+    }
+
+    .side-item a {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0a0a0a;
+    }
+
+    .side-item.active a {
+      color: #e3e9f7;
+    }
+
+    .side-item a i {
+      width: 20px;
+      height: 20px;
+    }
+
+    #logout {
+      border-top: 1px solid #e3e9f7;
+      padding: 12px;
+    }
+
+    #logout_btn {
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: transparent;
+    }
+
+    #open_btn {
+      position: absolute;
+      top: 30px;
+      right: -10px;
+      background-color: #4f46e5;
+      color: #e3e9f7;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #open_btn_icon {
+      transition: transform .3s ease;
+    }
+
+    .open-sidebar #open_btn_icon {
+      transform: rotate(180deg);
+    }
+
+    .item-description {
+      width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      font-size: 14px;
+      transition: width .6s, height .6s;
+      height: 0;
+    }
+
+    #leftSidebar.open-sidebar {
+      min-width: 200px;
+    }
+
+    #leftSidebar.open-sidebar .item-description {
+      width: 150px;
+      height: auto;
+    }
+
+    #leftSidebar.open-sidebar .side-item a {
+      justify-content: flex-start;
+      gap: 14px;
+    }
+
+    header {
+      background: white;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-left: 82px;
+      transition: margin-left 0.5s;
+    }
+
+    #leftSidebar.open-sidebar + header {
+      margin-left: 200px;
+    }
+
+    header h1 {
+      color: #333;
+      font-size: 24px;
+    }
+
+    .sidebar-toggle {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      margin-left: 82px;
+      margin-right: 0;
+      transition: margin-left 0.5s, margin-right 0.3s ease;
+    }
+
+    #leftSidebar.open-sidebar ~ .main-content {
+      margin-left: 200px;
+    }
+
+    .main-content.sidebar-open {
+      margin-right: 300px;
+    }
+
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 25px;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 400px;
+      max-width: 90%;
+    }
+
+    .search-bar i {
+      color: #666;
+      margin-right: 12px;
+    }
+
+    #searchFiles {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 16px;
+      color: #333;
+    }
+
+    #searchFiles::placeholder {
+      color: #999;
+    }
+
+    .script-builder {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .script-builder h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .style-instructions label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .script-builder textarea {
+      width: 100%;
+      height: 80px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      margin-bottom: 20px;
+      resize: vertical;
+    }
+
+    .dialog-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .speaker-input {
+      margin-bottom: 15px;
+    }
+
+    .speaker-input label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .speaker-input input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .button-container {
+      display: flex;
+      justify-content: flex-end;
+      margin: 15px 0;
+    }
+
+    .run-button {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+    }
+
+    .run-button:hover {
+      background-color: #3730a3;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .run-button:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);
+    }
+
+    .run-button i {
+      font-size: 12px;
+    }
+
+    #audioSimulation {
+      margin-top: 20px;
+    }
+
+    #audioSimulation h3 {
+      margin-bottom: 15px;
+      color: #333;
+      text-align: center;
+    }
+
+    .audio-player {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .audio-player::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+
+
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .play-pause-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #667eea;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .play-pause-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      background: white;
+      width: 0%;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+      position: relative;
+    }
+
+    .time-display {
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      min-width: 80px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+
+
+
+
+    .upload-zone {
+      border: 2px dashed #ccc;
+      border-radius: 10px;
+      padding: 40px;
+      text-align: center;
+      background: white;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    .upload-zone:hover {
+      border-color: #4f46e5;
+    }
+
+    .upload-zone i {
+      font-size: 48px;
+      color: #ccc;
+      margin-bottom: 10px;
+    }
+
+    .file-list {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      min-height: 200px;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -300px;
+      width: 300px;
+      height: 100vh;
+      background: white;
+      box-shadow: -3px 0 8px rgba(0,0,0,0.2);
+      padding: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .scrollable-area {
+      overflow-y: auto;
+      margin-top: 30px;
+      flex: 1;
+    }
+
+    .settings-item {
+      margin-bottom: 20px;
+    }
+
+    .settings-item label {
+      font-weight: bold;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    select, input[type=text] {
+      width: 100%;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    input[type=range] {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #ddd;
+      outline: none;
+      -webkit-appearance:none;
+      margin: 10px 0;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    input[type=range]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #4f46e5;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 10px;
+    }
+    .mode-buttons button {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      cursor: pointer;
+      background: #f0f0f0;
+      border-radius: 4px;
+    }
+    .mode-buttons button.active {
+      background: #4f46e5;
+      color: white;
+    }
+
+    .voice-settings .speaker-settings {
+      margin-top: 20px;
+    }
+
+    #tempValue {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      color: #4f46e5;
+      font-weight: bold;
+      margin-top: 5px;
+    }
+  </style>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const leftSidebar = document.getElementById('leftSidebar');
+    const toggleBtn = document.getElementById('toggleSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+    const openBtn = document.getElementById('open_btn');
+    const mainContent = document.querySelector('.main-content');
+
+    openBtn.addEventListener('click', () => {
+      leftSidebar.classList.toggle('open-sidebar');
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.add('open');
+      mainContent.classList.add('sidebar-open');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      mainContent.classList.remove('sidebar-open');
+    });
+
+    const btnSingle = document.getElementById('singleSpeakerBtn');
+    const btnMulti = document.getElementById('multiSpeakerBtn');
+    const speaker2Settings = document.getElementById('speaker2Settings');
+    
+    function updateLabels() {
+      const isMulti = document.getElementById('multiSpeakerBtn').classList.contains('active');
+      const speaker1Label = document.querySelector('label[for="speaker1Text"]');
+      if (speaker1Label) {
+        speaker1Label.textContent = isMulti ? 'Speaker 1:' : 'Texto:';
+      }
+    }
+
+    btnSingle?.addEventListener('click', () => {
+      btnSingle.classList.add('active');
+      btnMulti.classList.remove('active');
+      speaker2Settings.style.display = 'none';
+      document.querySelectorAll('.speaker2-dialog').forEach(el => el.style.display = 'none');
+      updateLabels();
+    });
+    btnMulti?.addEventListener('click', () => {
+      btnMulti.classList.add('active');
+      btnSingle.classList.remove('active');
+      speaker2Settings.style.display = 'block';
+      document.querySelectorAll('.speaker2-dialog').forEach(el => el.style.display = 'block');
+      updateLabels();
+    });
+
+    const slider = document.getElementById('tempSlider');
+    const tempVal = document.getElementById('tempValue');
+    slider?.addEventListener('input', () => {
+      const value = parseFloat(slider.value).toFixed(2);
+      tempVal.textContent = value + 'x';
+      
+      const speedLabel = value < 0.8 ? ' (Lento)' : value > 1.5 ? ' (Rápido)' : ' (Normal)';
+      tempVal.title = `Velocidade Neural: ${value}x${speedLabel}`;
+    });
+
+    let isPlaying = false;
+    let progress = 0;
+    let duration = 0;
+    let interval;
+    let speechTexts = [];
+    let currentUtterance = null;
+    
+    // chave de API 
+    const API_KEY = 'AIzaSyD4M4g6ZCu46e3yRVgaDLfsMrWncTCmXSI';
+    const GOOGLE_API_KEY = 'AIzaSyD4M4g6ZCu46e3yRVgaDLfsMrWncTCmXSI';
+
+
+    function runScript() {
+      speechSynthesis.cancel();
+      clearInterval(interval);
+      currentUtterance = null;
+      
+      speechTexts = [];
+      const dialogBoxes = document.querySelectorAll('.dialog-box');
+      
+      dialogBoxes.forEach((dialogBox) => {
+        const speakers = dialogBox.querySelectorAll('.speaker-input');
+        speakers.forEach((speaker, speakerIndex) => {
+          if (speaker.style.display !== 'none') {
+            const input = speaker.querySelector('input');
+            if (input.value.trim()) {
+              speechTexts.push(input.value.trim());
+            }
+          }
+        });
+      });
+      
+      if (speechTexts.length === 0) {
+        alert('Digite algum texto para gerar o áudio!');
+        return;
+      }
+      
+      const audioSimulation = document.getElementById('audioSimulation');
+      audioSimulation.style.display = 'block';
+      
+      isPlaying = true;
+      progress = 0;
+      
+      const playBtn = document.getElementById('playPauseBtn');
+      const audioPlayer = document.querySelector('.audio-player');
+      if (playBtn) playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      if (audioPlayer) audioPlayer.classList.add('playing');
+      
+      speakTexts();
+    }
+
+    function togglePlayPause() {
+      const playBtn = document.getElementById('playPauseBtn');
+      const audioPlayer = document.querySelector('.audio-player');
+      
+      if (!isPlaying) {
+        speechSynthesis.cancel();
+        
+        isPlaying = true;
+        playBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+        audioPlayer.classList.add('playing');
+        
+        speakTexts();
+      } else {
+        pauseAudio();
+      }
+    }
+
+    function speakTexts() {
+      if (speechTexts.length === 0) return;
+      
+      const tempSlider = document.getElementById('tempSlider');
+      const temperature = tempSlider ? parseFloat(tempSlider.value) : 1.15;
+      const selectedVoiceName = document.getElementById('speaker1Voice')?.value || 'zephiro';
+      const styleInstructions = document.getElementById('styleInstructions')?.value || '';
+      const emotionControl = document.getElementById('emotionControl')?.value || 'neutral';
+      const modelSelect = document.getElementById('modelSelect')?.value || 'neural-pro';
+      const audioQuality = document.getElementById('audioQuality')?.value || 'standard';
+      const isMultiSpeaker = document.getElementById('multiSpeakerBtn')?.classList.contains('active') || false;
+      
+      let processedText = speechTexts.join('. ');
+      processedText = processedText
+        .replace(/\s+/g, ' ')
+        .replace(/([.!?])\s*([A-Z])/g, '$1 $2')
+        .replace(/,\s*/g, ', ')
+        .replace(/\.\s*\./g, '.')
+        .replace(/([a-z])([A-Z])/g, '$1. $2')
+        .trim();
+      
+      if (!processedText.match(/[.!?]$/)) {
+        processedText += '.';
+      }
+      
+      
+      if (emotionControl !== 'neutral') {
+        processedText = applyEmotionalProcessing(processedText, emotionControl);
+      }
+      
+      const totalWords = processedText.split(' ').length;
+      const estimatedDuration = (totalWords / (120 * (temperature / 1.15))) * 60;
+      duration = Math.max(3, estimatedDuration);
+      
+      currentUtterance = new SpeechSynthesisUtterance(processedText);
+      currentUtterance.lang = 'pt-BR';
+      
+      const adjustedRate = Math.max(0.4, Math.min(2.2, temperature));
+      currentUtterance.rate = adjustedRate;
+      
+      let adjustedPitch = 1.0;
+      const emotionPitchMap = {
+        'neutral': 1.0,
+        'happy': 1.3,
+        'excited': 1.5,
+        'calm': 0.8,
+        'energetic': 1.4,
+        'sad': 0.7,
+        'angry': 0.85,
+        'romantic': 1.2,
+        'mysterious': 0.9,
+        'confident': 1.15,
+        'dramatic': 1.35,
+        'whisper': 0.75,
+        'authoritative': 0.95,
+        'playful': 1.25,
+        'melancholic': 0.8
+      };
+      
+      const emotionRateMap = {
+        'neutral': 1.0,
+        'happy': 1.15,
+        'excited': 1.4,
+        'calm': 0.75,
+        'energetic': 1.3,
+        'sad': 0.65,
+        'angry': 1.25,
+        'romantic': 0.85,
+        'mysterious': 0.8,
+        'confident': 1.1,
+        'dramatic': 1.2,
+        'whisper': 0.5,
+        'authoritative': 1.0,
+        'playful': 1.25,
+        'melancholic': 0.7
+      };
+      
+      const emotionVolumeMap = {
+        'neutral': 1.0,
+        'happy': 1.0,
+        'excited': 1.0,
+        'calm': 0.85,
+        'energetic': 1.0,
+        'sad': 0.8,
+        'angry': 0.95,
+        'romantic': 0.9,
+        'mysterious': 0.85,
+        'confident': 1.0,
+        'dramatic': 1.0,
+        'whisper': 0.6,
+        'authoritative': 1.0,
+        'playful': 1.0,
+        'melancholic': 0.85
+      };
+      
+      const modelRateMap = {
+        'neural-pro': 1.0,
+        'neural-standard': 0.95,
+        'neural-premium': 1.1
+      };
+      
+      const qualityVolumeMap = {
+        'high': 1.0,
+        'standard': 0.95,
+        'compressed': 0.9
+      };
+      
+      let basePitch = 1.0;
+      if (selectedVoiceName === 'lara' || selectedVoiceName === 'disco') {
+        basePitch = 1.15;
+      } else if (selectedVoiceName === 'ricardo') {
+        basePitch = 0.85;
+      } else if (selectedVoiceName === 'zephiro') {
+        basePitch = 0.95;
+      }
+      
+      const emotionPitch = emotionPitchMap[emotionControl] || 1.0;
+      const emotionRate = emotionRateMap[emotionControl] || 1.0;
+      const emotionVolume = emotionVolumeMap[emotionControl] || 1.0;
+      
+      adjustedPitch = basePitch * emotionPitch;
+      currentUtterance.pitch = Math.max(0.1, Math.min(2.0, adjustedPitch));
+      
+      const modelRate = modelRateMap[modelSelect] || 1.0;
+      const finalRate = adjustedRate * modelRate * emotionRate;
+      currentUtterance.rate = Math.max(0.1, Math.min(10, finalRate));
+      
+      const qualityVolume = qualityVolumeMap[audioQuality] || 0.95;
+      const finalVolume = qualityVolume * emotionVolume;
+      currentUtterance.volume = Math.max(0.1, Math.min(1.0, finalVolume));
+      
+      const voices = speechSynthesis.getVoices();
+      let bestVoice = null;
+      
+      const voiceMap = {
+        'lara': ['Google português do Brasil', 'Microsoft Maria', 'Luciana'],
+        'disco': ['Google português do Brasil', 'Microsoft Maria', 'Luciana'],
+        'ricardo': ['Google português do Brasil', 'Microsoft Daniel', 'Felipe'],
+        'zephiro': ['Google português do Brasil', 'Microsoft Daniel', 'Felipe']
+      };
+      
+      const preferences = voiceMap[selectedVoiceName] || voiceMap['zephiro'];
+      
+      for (const pref of preferences) {
+        bestVoice = voices.find(voice => 
+          voice.name.toLowerCase().includes(pref.toLowerCase()) ||
+          voice.displayName?.toLowerCase().includes(pref.toLowerCase())
+        );
+        if (bestVoice) break;
+      }
+      
+      if (!bestVoice) {
+        const ptVoices = voices.filter(voice => 
+          voice.lang.includes('pt-BR') || voice.lang.includes('pt')
+        ).sort((a, b) => {
+          const qualityPriority = {
+            'high': (voice) => voice.name.includes('Google') ? 3 : voice.name.includes('Microsoft') ? 2 : 1,
+            'standard': (voice) => voice.name.includes('Microsoft') ? 3 : voice.name.includes('Google') ? 2 : 1,
+            'compressed': (voice) => 1
+          };
+          
+          const priorityA = qualityPriority[audioQuality]?.(a) || 1;
+          const priorityB = qualityPriority[audioQuality]?.(b) || 1;
+          
+          return priorityB - priorityA;
+        });
+        bestVoice = ptVoices[0];
+      }
+      
+      if (bestVoice) {
+        currentUtterance.voice = bestVoice;
+        console.log(' Voz Neural Ativada:', bestVoice.name);
+        console.log(' Configurações Emocionais:', {
+          modelo: modelSelect,
+          emocao: emotionControl,
+          qualidade: audioQuality,
+          velocidade: temperature + 'x',
+          pitch: adjustedPitch.toFixed(2),
+          rate: finalRate.toFixed(2),
+          volume: finalVolume.toFixed(2),
+          multiSpeaker: isMultiSpeaker
+        });
+      }
+      
+      let startTime = Date.now();
+      let wordCount = 0;
+      let lastBoundaryTime = 0;
+      let speechStarted = false;
+      let realDuration = duration;
+      
+      currentUtterance.onstart = () => {
+        if (speechStarted) return;
+        speechStarted = true;
+        
+        setTimeout(() => {
+          startTime = Date.now();
+          progress = 0;
+          wordCount = 0;
+          
+          console.log(' Síntese Neural Iniciada');
+          console.log(' Processamento:', {
+            palavras: totalWords,
+            duracao: duration.toFixed(1) + 's',
+            modelo: modelSelect,
+            qualidade: audioQuality
+          });
+          
+          interval = setInterval(() => {
+            if (speechSynthesis.speaking) {
+              const elapsed = (Date.now() - startTime) / 1000;
+              progress = elapsed;
+              updateProgress();
+            }
+            
+            if (!speechSynthesis.speaking && progress > 0) {
+              clearInterval(interval);
+            }
+          }, 100);
+        }, 500);
+      };
+      
+      currentUtterance.onboundary = (event) => {
+        if (event.name === 'word' && speechStarted) {
+          wordCount++;
+        }
+      };
+      
+      currentUtterance.onend = () => {
+        const realDuration = (Date.now() - startTime) / 1000;
+        console.log(' Síntese Neural Concluída');
+        console.log(' Estatísticas:', {
+          duracaoReal: realDuration.toFixed(1) + 's',
+          palavrasPorSegundo: (totalWords / realDuration).toFixed(1),
+          eficiencia: ((duration / realDuration) * 100).toFixed(0) + '%'
+        });
+        
+        clearInterval(interval);
+        
+        const actualDuration = (Date.now() - startTime) / 1000;
+        progress = actualDuration;
+        duration = actualDuration;
+        updateProgress();
+        
+        setTimeout(() => stopAudio(), 200);
+      };
+      
+      currentUtterance.onerror = (event) => {
+        console.error('Erro na síntese:', event.error);
+        setTimeout(() => {
+          const fallback = new SpeechSynthesisUtterance(processedText);
+          fallback.lang = 'pt-BR';
+          fallback.rate = 1.0;
+          fallback.pitch = 1.0;
+          fallback.volume = 0.9;
+          fallback.onend = () => stopAudio();
+          speechSynthesis.speak(fallback);
+        }, 300);
+      };
+      
+      const apiKey = document.getElementById('apiKey')?.value;
+      const useGoogleCloud = modelSelect === 'google-cloud' && apiKey;
+      
+      if (useGoogleCloud) {
+        synthesizeWithGoogleCloud(processedText, selectedVoiceName, emotionControl, finalRate, adjustedPitch, finalVolume, apiKey);
+      } else {
+        speechSynthesis.speak(currentUtterance);
+      }
+    }
+
+    function pauseAudio() {
+      isPlaying = false;
+      updatePlayerUI(false);
+      clearInterval(interval);
+      speechSynthesis.cancel();
+      currentUtterance = null;
+      console.log(' Áudio pausado e cancelado');
+    }
+    
+    function updatePlayerUI(playing) {
+      const playBtn = document.getElementById('playPauseBtn');
+      const audioPlayer = document.querySelector('.audio-player');
+      
+      if (playBtn) {
+        playBtn.innerHTML = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+        playing ? playBtn.classList.add('playing') : playBtn.classList.remove('playing');
+      }
+      if (audioPlayer) {
+        playing ? audioPlayer.classList.add('playing') : audioPlayer.classList.remove('playing');
+      }
+    }
+
+    function stopAudio() {
+      pauseAudio();
+      progress = 0;
+      updateProgress();
+      console.log('Player parado');
+    }
+
+    function updateProgress() {
+      const progressBar = document.getElementById('progress');
+      const percentage = Math.min(100, (progress / duration) * 100);
+      if (progressBar) progressBar.style.width = percentage + '%';
+      updateTimeDisplay();
+    }
+
+    function updateTimeDisplay() {
+      const timeDisplay = document.getElementById('timeDisplay');
+      if (!timeDisplay) return;
+      
+      const formatTime = (seconds) => {
+        const min = Math.floor(seconds / 60);
+        const sec = Math.floor(seconds % 60);
+        return `${min}:${sec.toString().padStart(2, '0')}`;
+      };
+      
+      timeDisplay.textContent = `${formatTime(progress)} / ${formatTime(duration)}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('playPauseBtn')?.addEventListener('click', togglePlayPause);
+      
+      const modelSelect = document.getElementById('modelSelect');
+      const audioQuality = document.getElementById('audioQuality');
+      const emotionControl = document.getElementById('emotionControl');
+      
+      modelSelect?.addEventListener('change', () => {
+        console.log(' Modelo alterado para:', modelSelect.value);
+      });
+      
+      audioQuality?.addEventListener('change', () => {
+        console.log(' Qualidade alterada para:', audioQuality.value);
+      });
+      
+      emotionControl?.addEventListener('change', () => {
+        console.log(' Emoção alterada para:', emotionControl.value);
+      });
+    });
+
+
+
+
+    function applyEmotionalProcessing(text, emotion) {
+      const emotionalMarkers = {
+        'happy': { prefix: '', suffix: '!', emphasis: /\b(bom|ótimo|excelente|maravilhoso)\b/gi },
+        'excited': { prefix: '', suffix: '!!', emphasis: /\b(incrível|fantástico|uau|wow)\b/gi },
+        'calm': { prefix: '', suffix: '.', emphasis: /\b(tranquilo|calmo|sereno)\b/gi },
+        'energetic': { prefix: '', suffix: '!', emphasis: /\b(energia|força|poder|vamos)\b/gi },
+        'sad': { prefix: '', suffix: '...', emphasis: /\b(triste|difícil|problema)\b/gi },
+        'angry': { prefix: '', suffix: '!', emphasis: /\b(não|nunca|jamais|inaceitável)\b/gi },
+        'romantic': { prefix: '', suffix: '...', emphasis: /\b(amor|carinho|querido|coração)\b/gi },
+        'mysterious': { prefix: '', suffix: '...', emphasis: /\b(talvez|quem sabe|mistério)\b/gi },
+        'confident': { prefix: '', suffix: '.', emphasis: /\b(certeza|claro|obviamente|definitivamente)\b/gi },
+        'dramatic': { prefix: '', suffix: '!', emphasis: /\b(dramático|intenso|profundo)\b/gi },
+        'whisper': { prefix: '', suffix: '...', emphasis: /\b(segredo|silêncio|discreto)\b/gi },
+        'authoritative': { prefix: '', suffix: '.', emphasis: /\b(deve|precisa|necessário|obrigatório)\b/gi },
+        'playful': { prefix: '', suffix: '!', emphasis: /\b(brincadeira|diversão|legal|engraçado)\b/gi },
+        'melancholic': { prefix: '', suffix: '...', emphasis: /\b(saudade|nostalgia|lembrança|passado)\b/gi }
+      };
+      
+      const marker = emotionalMarkers[emotion];
+      if (!marker) return text;
+      
+      let processedText = text;
+      
+      
+      if (marker.emphasis) {
+        processedText = processedText.replace(marker.emphasis, (match) => {
+          return match.toUpperCase();
+        });
+      }
+      
+      
+      processedText = processedText.replace(/[.!?]+$/, marker.suffix);
+      
+      return marker.prefix + processedText;
+    }
+
+    async function synthesizeWithGoogleCloud(text, voiceName, emotion, rate, pitch, volume, apiKey) {
+      try {
+        console.log(' Iniciando Google Cloud TTS...');
+        
+        const voiceMapping = {
+          'lara': 'pt-BR-Wavenet-A',
+          'ricardo': 'pt-BR-Wavenet-B',
+          'zephiro': 'pt-BR-Wavenet-C',
+          'disco': 'pt-BR-Neural2-A'
+        };
+        
+        const selectedVoice = voiceMapping[voiceName] || 'pt-BR-Wavenet-A';
+        
+        const requestBody = {
+          input: { text: text },
+          voice: {
+            languageCode: 'pt-BR',
+            name: selectedVoice,
+            ssmlGender: voiceName === 'lara' || voiceName === 'disco' ? 'FEMALE' : 'MALE'
+          },
+          audioConfig: {
+            audioEncoding: 'MP3',
+            speakingRate: Math.max(0.25, Math.min(4.0, rate)),
+            pitch: Math.max(-20.0, Math.min(20.0, (pitch - 1) * 10)),
+            volumeGainDb: Math.max(-96.0, Math.min(16.0, (volume - 1) * 10))
+          }
+        };
+        
+        const response = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(requestBody)
+        });
+        
+        if (!response.ok) {
+          throw new Error(`API Error: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        if (data.audioContent) {
+          const audioBlob = new Blob([Uint8Array.from(atob(data.audioContent), c => c.charCodeAt(0))], { type: 'audio/mp3' });
+          const audioUrl = URL.createObjectURL(audioBlob);
+          const audio = new Audio(audioUrl);
+          
+          audio.onloadedmetadata = () => {
+            duration = audio.duration;
+            console.log(' Google TTS carregado:', duration.toFixed(1) + 's');
+          };
+          
+          audio.onplay = () => {
+            const startTime = Date.now();
+            console.log(' Google TTS iniciado');
+            
+            interval = setInterval(() => {
+              if (!audio.paused && !audio.ended) {
+                progress = audio.currentTime;
+                updateProgress();
+              } else {
+                clearInterval(interval);
+              }
+            }, 100);
+          };
+          
+          audio.onended = () => {
+            console.log(' Google TTS concluído');
+            clearInterval(interval);
+            progress = duration;
+            updateProgress();
+            setTimeout(() => stopAudio(), 200);
+          };
+          
+          audio.onerror = () => {
+            console.error(' Erro no áudio, usando fallback');
+            speechSynthesis.speak(currentUtterance);
+          };
+          
+          audio.play();
+          
+        } else {
+          throw new Error('Sem conteúdo de áudio');
+        }
+        
+      } catch (error) {
+        console.error(' Google TTS Error:', error);
+        console.log(' Usando TTS local');
+        speechSynthesis.speak(currentUtterance);
+      }
+    }
+
+    window.runScript = runScript;
+    window.togglePlayPause = togglePlayPause;
+  </script>
+</body>
+</html>
+   

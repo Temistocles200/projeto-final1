@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Allinone - Assistente IA</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+
+<body>
+  <div class="container">
+   
+    <nav id="sidebar">
+      <div id="sidebar_content">
+        <div id="user">
+          <img src="AI (2) (1).jpg" id="user_avatar" alt="Avatar">
+          <p id="user_infos">
+            <span class="item-description"></span>
+           
+          </p>
+        </div>
+        <ul id="side_items">
+          <li class="side-item"><a href="#"><i class="fa-solid fa-comments"></i><span class="item-description">Bate-papo</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-microphone"></i><span class="item-description">Voz</span></a></li>
+          <li class="side-item"><a href="voz-neural.html"><i class="fa-solid fa-volume-high"></i><span class="item-description">Voz Neural</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-list-check"></i><span class="item-description">Tarefas</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-project-diagram"></i><span class="item-description">Projetos</span></a></li>
+           <li class="side-item"><a href="#"><i class="fa-solid fa-history"></i><span class="item-description">Historicos</span></a></li>
+        </ul>
+        <button id="open_btn">
+          <i id="open_btn_icon" class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div id="logout">
+        <button id="logout_btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="item-description">Logout</span>
+        </button>
+      </div>
+    </nav>
+<i class="fa-whiteboard fa-semibold fa-microphone"></i>
+   <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M240-80 80-240l160-160 57 56-64 64h494l-63-64 56-56 160 160L720-80l-57-56 64-64H233l63 64-56 56Zm200-360v-480h80v480h-80Zm-160-80v-320h80v320h-80Zm320 0v-320h80v320h-80ZM120-620v-120h80v120h-80Zm640 0v-120h80v120h-80Z"/></svg>
+    <main>
+      <img src="AI.jpg" id="aiImage" style="width: 100px; height: 100px; border-radius: 50%; display: block; margin: 250px auto 0 auto; object-fit: cover;" alt="AI Avatar">
+      <h1>Allinone</h1>
+      <div class="search">
+        <label for="searchInput">
+          <span class="material-symbols-outlined">search</span>
+        </label>
+        <input type="text" id="searchInput" placeholder="O que você quer saber?" />
+        <button id="voiceBtn" class="voice-btn">
+        <i class="fa-solid fa-microphone"></i>
+        </button>
+        <i class="fa-solid fa-paperclip" style="margin-left: 10px; color: #4b4b4b; cursor: pointer;"></i>
+      </div>
+
+      <div class="card-container">
+        <div style="text-align: center; margin-top: 50px;">
+          <a href="voz-neural.html" style="background: #4f46e5; color: white; padding: 15px 30px; text-decoration: none; border-radius: 5px; font-size: 16px;"><i class="fa-solid fa-volume-high"></i> Ir para Voz Neural</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

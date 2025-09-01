@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voz Neural - Allinone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #e3e9f7; }
+    .container { display: flex; flex-direction: column; height: 100vh; }
+    
+    /* Sidebar Esquerda */
+    #leftSidebar {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background-color: #ffffff; height: 100vh; border-radius: 0px 18px 18px 0px;
+      transition: all .5s; min-width: 82px; z-index: 2; position: fixed;
+      left: 0; top: 0; padding: 12px 0;
+    }
+    #leftSidebar.open-sidebar { min-width: 200px; }
+    #sidebar_content { padding: 12px; }
+    #user { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+    #user_avatar { width: 50px; height: 50px; object-fit: cover; border-radius: 20px; }
+    #side_items { display: flex; flex-direction: column; gap: 8px; list-style: none; }
+    .side-item { border-radius: 8px; padding: 14px; cursor: pointer; }
+    .side-item.active { background-color: #4f46e5; }
+    .side-item:hover:not(.active) { background-color: #e3e9f7; }
+    .side-item a { text-decoration: none; display: flex; align-items: center; justify-content: center; color: #0a0a0a; }
+    .side-item.active a { color: #e3e9f7; }
+    .item-description { width: 0; overflow: hidden; white-space: nowrap; font-size: 14px; transition: width .6s; height: 0; }
+    #leftSidebar.open-sidebar .item-description { width: 150px; height: auto; }
+    #leftSidebar.open-sidebar .side-item a { justify-content: flex-start; gap: 14px; }
+    #open_btn { position: absolute; top: 30px; right: -10px; background-color: #4f46e5; color: #e3e9f7; border-radius: 50%; width: 20px; height: 20px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    #logout { border-top: 1px solid #e3e9f7; padding: 12px; }
+    #logout_btn { border: none; padding: 12px; font-size: 14px; display: flex; gap: 20px; align-items: center; border-radius: 8px; cursor: pointer; background-color: transparent; }
+    
+    /* Header */
+    header { background: white; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; margin-left: 82px; transition: margin-left 0.5s; }
+    #leftSidebar.open-sidebar + header { margin-left: 200px; }
+    header h1 { color: #333; font-size: 24px; }
+    .sidebar-toggle { background: #4f46e5; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; }
+    
+    /* Main Content */
+    .main-content { flex: 1; padding: 20px; margin-left: 82px; transition: margin-left 0.5s, margin-right 0.3s ease; }
+    #leftSidebar.open-sidebar ~ .main-content { margin-left: 200px; }
+    .main-content.sidebar-open { margin-right: 300px; }
+    
+    /* Script Builder */
+    .script-builder { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); max-width: 800px; margin: 0 auto; }
+    .script-builder h2 { text-align: center; margin-bottom: 20px; color: #333; }
+    .speaker-input { margin-bottom: 15px; }
+    .speaker-input label { display: block; margin-bottom: 10px; font-weight: bold; color: #333; }
+    .speaker-input input { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px; }
+    
+    /* Buttons */
+    .button-container { display: flex; gap: 10px; justify-content: flex-end; margin: 15px 0; flex-wrap: wrap; }
+    .run-button, .ai-button { padding: 8px 16px; font-size: 14px; font-weight: 500; cursor: pointer; border: none; border-radius: 6px; display: flex; align-items: center; gap: 6px; transition: all 0.3s ease; }
+    .run-button { background-color: #4f46e5; color: white; box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2); }
+    .ai-button { background-color: #10b981; color: white; box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2); }
+    .run-button:hover { background-color: #3730a3; transform: translateY(-1px); }
+    .ai-button:hover { background-color: #059669; transform: translateY(-1px); }
+    
+    /* Audio Player */
+    .audio-player { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); margin-top: 20px; }
+    .audio-controls { display: flex; align-items: center; gap: 15px; }
+    .play-pause-btn { width: 50px; height: 50px; border-radius: 50%; background: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #667eea; transition: all 0.3s ease; }
+    .play-pause-btn:hover { transform: scale(1.1); }
+    .progress-bar { flex: 1; height: 6px; background: rgba(255,255,255,0.3); border-radius: 3px; overflow: hidden; }
+    .progress { height: 100%; background: white; width: 0%; border-radius: 3px; transition: width 0.3s ease; }
+    .time-display { color: white; font-size: 14px; font-weight: 500; min-width: 80px; }
+    
+    /* Sidebar Direita */
+    .sidebar { position: fixed; top: 0; right: -300px; width: 300px; height: 100vh; background: white; box-shadow: -3px 0 8px rgba(0,0,0,0.2); padding: 20px; z-index: 1000; transition: right 0.3s ease; overflow-y: auto; }
+    .sidebar.open { right: 0; }
+    .close-btn { position: absolute; top: 10px; right: 10px; background: transparent; border: none; font-size: 18px; cursor: pointer; }
+    .settings-item { margin-bottom: 20px; }
+    .settings-item label { font-weight: bold; margin-bottom: 8px; display: block; }
+    select, input[type=text] { width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #ccc; }
+    input[type=range] { width: 100%; height: 6px; border-radius: 3px; background: #ddd; outline: none; -webkit-appearance: none; margin: 10px 0; }
+    .mode-buttons { display: flex; gap: 10px; }
+    .mode-buttons button { flex: 1; padding: 8px; border: none; cursor: pointer; background: #f0f0f0; border-radius: 4px; }
+    .mode-buttons button.active { background: #4f46e5; color: white; }
+    #tempValue { display: block; text-align: center; font-size: 14px; color: #4f46e5; font-weight: bold; margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav id="leftSidebar">
+      <div id="sidebar_content">
+        <div id="user">
+          <img src="AI (2) (1).jpg" id="user_avatar" alt="Avatar">
+          <p id="user_infos"><span class="item-description"></span></p>
+        </div>
+        <ul id="side_items">
+          <li class="side-item"><a href="index.html"><i class="fa-solid fa-comments"></i><span class="item-description">Bate-papo</span></a></li>
+          <li class="side-item active"><a href="voz-neural-fixed.html"><i class="fa-solid fa-volume-high"></i><span class="item-description">Voz Neural</span></a></li>
+        </ul>
+        <button id="open_btn"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+      <div id="logout">
+        <button id="logout_btn"><i class="fa-solid fa-right-from-bracket"></i><span class="item-description">Logout</span></button>
+      </div>
+    </nav>
+
+    <header>
+      <h1><i class="fa-solid fa-volume-high"></i> Voz Neural</h1>
+      <button id="toggleSidebar" class="sidebar-toggle">⚙️ Configurações</button>
+    </header>
+
+    <main class="main-content">
+      <div class="script-builder">
+        <h2>🎤 Gerador de Fala Neural</h2>
+        
+        <div class="speaker-input">
+          <label for="speaker1Text">Texto para Conversão:</label>
+          <input type="text" id="speaker1Text" value="Olá! Este é um teste do sistema de voz neural." placeholder="Digite o texto aqui...">
+        </div>
+
+        <div class="button-container">
+          <button onclick="runScript()" class="run-button">
+            <i class="fa-solid fa-play"></i> Gerar Voz
+          </button>
+          <button onclick="processWithAI()" class="ai-button">
+            <i class="fa-solid fa-robot"></i> Processar com IA
+          </button>
+        </div>
+
+        <div id="audioSimulation" style="display: none;">
+          <div class="audio-player">
+            <div class="audio-controls">
+              <button class="play-pause-btn" id="playPauseBtn">
+                <i class="fa-solid fa-play"></i>
+              </button>
+              <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+              </div>
+              <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="sidebar" id="sidebar">
+      <button class="close-btn" id="closeSidebar">✕</button>
+      <h3>🎛️ Configurações de Voz</h3>
+      
+      <div class="settings-item">
+        <label>Velocidade da Voz</label>
+        <input type="range" id="tempSlider" min="0.5" max="2.0" step="0.1" value="1.0">
+        <span id="tempValue">1.0x</span>
+      </div>
+      
+      <div class="settings-item">
+        <label>Tipo de Voz</label>
+        <select id="speaker1Voice">
+          <option value="default">Padrão do Sistema</option>
+          <option value="google">Google (se disponível)</option>
+          <option value="microsoft">Microsoft (se disponível)</option>
+        </select>
+      </div>
+      
+      <div class="settings-item">
+        <label>Modo</label>
+        <div class="mode-buttons">
+          <button id="singleSpeakerBtn" class="active">Simples</button>
+          <button id="multiSpeakerBtn">Avançado</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Variáveis globais
+    let isPlaying = false;
+    let progress = 0;
+    let duration = 0;
+    let interval;
+    let currentUtterance = null;
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', () => {
+      setupUI();
+      loadVoices();
+    });
+
+    // Configurar interface
+    function setupUI() {
+      // Sidebar esquerda
+      document.getElementById('open_btn').addEventListener('click', () => {
+        document.getElementById('leftSidebar').classList.toggle('open-sidebar');
+      });
+
+      // Sidebar direita
+      document.getElementById('toggleSidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('open');
+        document.querySelector('.main-content').classList.add('sidebar-open');
+      });
+
+      document.getElementById('closeSidebar').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+        document.querySelector('.main-content').classList.remove('sidebar-open');
+      });
+
+      // Controles de áudio
+      document.getElementById('playPauseBtn').addEventListener('click', togglePlayPause);
+
+      // Slider de velocidade
+      const slider = document.getElementById('tempSlider');
+      const tempValue = document.getElementById('tempValue');
+      slider.addEventListener('input', () => {
+        tempValue.textContent = parseFloat(slider.value).toFixed(1) + 'x';
+      });
+    }
+
+    // Carregar vozes disponíveis
+    function loadVoices() {
+      if (speechSynthesis.getVoices().length === 0) {
+        speechSynthesis.addEventListener('voiceschanged', loadVoices);
+        return;
+      }
+
+      const voices = speechSynthesis.getVoices();
+      const select = document.getElementById('speaker1Voice');
+      
+      // Limpar opções existentes
+      select.innerHTML = '<option value="default">Padrão do Sistema</option>';
+      
+      // Adicionar vozes em português
+      voices.filter(voice => voice.lang.includes('pt')).forEach(voice => {
+        const option = document.createElement('option');
+        option.value = voice.name;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        select.appendChild(option);
+      });
+
+      console.log('✅ Vozes carregadas:', voices.length);
+    }
+
+    // Função principal - Gerar voz
+    function runScript() {
+      const textInput = document.getElementById('speaker1Text');
+      const text = textInput.value.trim();
+      
+      if (!text) {
+        alert('⚠️ Digite um texto primeiro!');
+        return;
+      }
+
+      // Mostrar player
+      document.getElementById('audioSimulation').style.display = 'block';
+      
+      // Iniciar síntese
+      speakText(text);
+    }
+
+    // Síntese de voz
+    function speakText(text) {
+      // Cancelar fala anterior
+      speechSynthesis.cancel();
+      
+      // Criar nova utterance
+      currentUtterance = new SpeechSynthesisUtterance(text);
+      currentUtterance.lang = 'pt-BR';
+      
+      // Configurações
+      const speed = parseFloat(document.getElementById('tempSlider').value);
+      const voiceName = document.getElementById('speaker1Voice').value;
+      
+      currentUtterance.rate = speed;
+      currentUtterance.pitch = 1.0;
+      currentUtterance.volume = 0.9;
+      
+      // Selecionar voz
+      if (voiceName !== 'default') {
+        const voices = speechSynthesis.getVoices();
+        const selectedVoice = voices.find(voice => voice.name === voiceName);
+        if (selectedVoice) {
+          currentUtterance.voice = selectedVoice;
+        }
+      }
+      
+      // Eventos
+      currentUtterance.onstart = () => {
+        isPlaying = true;
+        updatePlayButton();
+        startProgress();
+        console.log('🎤 Síntese iniciada');
+      };
+      
+      currentUtterance.onend = () => {
+        isPlaying = false;
+        updatePlayButton();
+        stopProgress();
+        console.log('✅ Síntese concluída');
+      };
+      
+      currentUtterance.onerror = (event) => {
+        console.error('❌ Erro na síntese:', event.error);
+        isPlaying = false;
+        updatePlayButton();
+        stopProgress();
+      };
+      
+      // Iniciar fala
+      speechSynthesis.speak(currentUtterance);
+    }
+
+    // Controle de play/pause
+    function togglePlayPause() {
+      if (isPlaying) {
+        speechSynthesis.pause();
+        isPlaying = false;
+      } else {
+        if (speechSynthesis.paused) {
+          speechSynthesis.resume();
+        } else {
+          const text = document.getElementById('speaker1Text').value.trim();
+          if (text) speakText(text);
+        }
+        isPlaying = true;
+      }
+      updatePlayButton();
+    }
+
+    // Atualizar botão de play
+    function updatePlayButton() {
+      const btn = document.getElementById('playPauseBtn');
+      btn.innerHTML = isPlaying ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+    }
+
+    // Controle de progresso
+    function startProgress() {
+      progress = 0;
+      const text = document.getElementById('speaker1Text').value;
+      duration = Math.max(3, text.length / 10); // Estimativa
+      
+      interval = setInterval(() => {
+        if (speechSynthesis.speaking && !speechSynthesis.paused) {
+          progress += 0.1;
+          updateProgress();
+          
+          if (progress >= duration) {
+            stopProgress();
+          }
+        }
+      }, 100);
+    }
+
+    function stopProgress() {
+      clearInterval(interval);
+      progress = 0;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const progressBar = document.getElementById('progress');
+      const percentage = Math.min(100, (progress / duration) * 100);
+      progressBar.style.width = percentage + '%';
+      
+      const timeDisplay = document.getElementById('timeDisplay');
+      const currentMin = Math.floor(progress / 60);
+      const currentSec = Math.floor(progress % 60);
+      const totalMin = Math.floor(duration / 60);
+      const totalSec = Math.floor(duration % 60);
+      
+      timeDisplay.textContent = `${currentMin}:${currentSec.toString().padStart(2, '0')} / ${totalMin}:${totalSec.toString().padStart(2, '0')}`;
+    }
+
+    // Processar com IA
+    async function processWithAI() {
+      const textInput = document.getElementById('speaker1Text');
+      const prompt = textInput.value.trim();
+      
+      if (!prompt) {
+        alert('⚠️ Digite um texto primeiro!');
+        return;
+      }
+      
+      // Mostrar loading
+      const aiBtn = document.querySelector('.ai-button');
+      const originalText = aiBtn.innerHTML;
+      aiBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processando...';
+      aiBtn.disabled = true;
+      
+      try {
+        const response = await fetch('cod.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: prompt })
+        });
+        
+        const data = await response.json();
+        
+        if (data.error) {
+          alert('❌ Erro: ' + data.error);
+        } else {
+          textInput.value = data.text;
+          alert('✅ Texto processado pela IA! Clique em "Gerar Voz" para ouvir.');
+        }
+        
+      } catch (error) {
+        console.error('Erro na API:', error);
+        alert('❌ Erro de conexão com a API');
+      } finally {
+        aiBtn.innerHTML = originalText;
+        aiBtn.disabled = false;
+      }
+    }
+
+    // Expor funções globalmente
+    window.runScript = runScript;
+    window.processWithAI = processWithAI;
+    window.togglePlayPause = togglePlayPause;
+  </script>
+</body>
+</html>

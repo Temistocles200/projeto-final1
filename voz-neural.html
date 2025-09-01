@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Voz Neural - Allinone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="container">
+    <nav id="leftSidebar">
+      <div id="sidebar_content">
+        <div id="user">
+          <img src="AI (2) (1).jpg" id="user_avatar" alt="Avatar">
+          <p id="user_infos">
+            <span class="item-description"></span>
+          </p>
+        </div>
+        <ul id="side_items">
+          <li class="side-item"><a href="index.html"><i class="fa-solid fa-comments"></i><span class="item-description">Bate-papo</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-microphone"></i><span class="item-description">Voz</span></a></li>
+          <li class="side-item active"><a href="voz-neural.html"><i class="fa-solid fa-volume-high"></i><span class="item-description">Voz Neural</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-list-check"></i><span class="item-description">Tarefas</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-project-diagram"></i><span class="item-description">Projetos</span></a></li>
+          <li class="side-item"><a href="#"><i class="fa-solid fa-history"></i><span class="item-description">Históricos</span></a></li>
+        </ul>
+        <button id="open_btn">
+          <i id="open_btn_icon" class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div id="logout">
+        <button id="logout_btn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="item-description">Logout</span>
+        </button>
+      </div>
+    </nav>
+
+    <header>
+      <h1><i class="fa-solid fa-volume-high"></i> Voz Neural</h1>
+      <button id="toggleSidebar" class="sidebar-toggle">
+        <span class="material-symbols-outlined">tune</span>
+      </button>
+    </header>
+
+    <main class="main-content">
+      <div class="search-container">
+        <div class="search-bar">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="searchFiles" placeholder="Pesquisar arquivos...">
+        </div>
+      </div>
+      <div class="file-area">
+        <div class="script-builder">
+          <h2>Gerador de fala</h2>
+          <div class="style-instructions">
+            <label for="styleInstructions">Instruções de estilo</label>
+            <textarea id="styleInstructions" placeholder="Leia em um tom quente e acolhedor."></textarea>
+          </div>
+
+
+
+          <div id="dialogContainer">
+            <div class="dialog-box">
+              <div class="speaker-input">
+                <label for="speaker1Text">Speaker 1:</label>
+                <input type="text" id="speaker1Text" value="Olá! Estamos empolgados em mostrar nossas capacidades nativas de fala">
+              </div>
+              <div class="speaker-input speaker2-dialog" style="display: none;">
+                <label for="speaker2Text">Speaker 2:</label>
+                <input type="text" id="speaker2Text" value="Onde você pode direcionar uma voz, criar um diálogo realista e muito mais.">
+              </div>
+            </div>
+          </div>
+
+          <div id="audioSimulation" style="display: none;">
+            <div class="audio-player">
+              <div class="audio-controls">
+                <button class="play-pause-btn" id="playPauseBtn">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <div class="progress-bar">
+                  <div class="progress" id="progress"></div>
+                </div>
+                <span class="time-display" id="timeDisplay">0:00 / 0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-container">
+            <button onclick="runScript()" class="run-button">
+              <i class="fa-solid fa-cog"></i>
+              Gerar Voz
+            </button>
+            <button onclick="processWithAI()" class="ai-button">
+              <i class="fa-solid fa-robot"></i>
+              Processar com IA
+            </button>
+            <button onclick="historyManager.toggle()" class="history-button">
+              <i class="fa-solid fa-history"></i>
+              Histórico
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="sidebar" id="sidebar">
+      <button class="close-btn" id="closeSidebar">✕</button>
+      <div class="scrollable-area">
+        <h2> IA Neural Voice Studio</h2>
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 10px; border-radius: 8px; margin-bottom: 20px; color: white; text-align: center; font-size: 12px;">
+           Tecnologia de Voz Neural Avançada
+        </div>
+
+        
+        <div class="settings-item">
+          <label for="modelSelect"> Modelo Neural TTS</label>
+          <select id="modelSelect">
+            <option value="neural-pro">Neural Pro (Recomendado)</option>
+            <option value="neural-standard">Neural Standard</option>
+            <option value="neural-premium">Neural Premium</option>
+          </select>
+        </div>
+        
+
+
+       
+        <div class="settings-item">
+          <label> Modo de Produção</label>
+          <div class="mode-buttons">
+            <button id="singleSpeakerBtn" class="active"> Mono Speaker</button>
+            <button id="multiSpeakerBtn"> Multi Speaker</button>
+          </div>
+        </div>
+        
+        <div class="settings-item">
+          <label> Qualidade de Áudio</label>
+          <select id="audioQuality">
+            <option value="high">Alta Qualidade (48kHz)</option>
+            <option value="standard" selected>Padrão (44.1kHz)</option>
+            <option value="compressed">Comprimido (22kHz)</option>
+          </select>
+        </div>
+
+        
+        <div class="settings-item">
+          <label> Velocidade Neural</label>
+          <input type="range" id="tempSlider" min="0.5" max="2.0" step="0.05" value="1.15">
+          <span id="tempValue">1.15x</span>
+          <small style="color: #666; font-size: 12px;">Controla a velocidade da síntese neural</small>
+        </div>
+
+        
+        <div class="settings-item">
+          <h3> Vozes Neurais Avançadas</h3>
+          <div class="voice-settings">
+            <div class="speaker-settings">
+              <div class="settings-item">
+                <label for="speaker1Name"> Nome do Speaker</label>
+                <input type="text" id="speaker1Name" value="Neural Speaker 1" placeholder="Ex: Assistente Virtual">
+              </div>
+              <div class="settings-item">
+                <label for="speaker1Voice"> Voz Neural</label>
+                <select id="speaker1Voice">
+                  <option value="zephiro"> Zéfiro (Masculino Profissional)</option>
+                  <option value="lara"> Lara (Feminino Suave)</option>
+                  <option value="ricardo"> Ricardo (Masculino Grave)</option>
+                  <option value="disco"> Disco (Feminino Energético)</option>
+                </select>
+              </div>
+
+
+            </div>
+
+            <div class="speaker-settings" id="speaker2Settings" style="display: none;">
+              <div class="settings-item">
+                <label for="speaker2Name"> Nome do Speaker 2</label>
+                <input type="text" id="speaker2Name" value="Neural Speaker 2" placeholder="Ex: Narrador">
+              </div>
+              <div class="settings-item">
+                <label for="speaker2Voice"> Voz Neural 2</label>
+                <select id="speaker2Voice">
+                  <option value="disco"> Disco (Feminino Energético)</option>
+                  <option value="zephiro"> Zéfiro (Masculino Profissional)</option>
+                  <option value="lara"> Lara (Feminino Suave)</option>
+                  <option value="ricardo"> Ricardo (Masculino Grave)</option>
+                </select>
+              </div>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/validator.js"></script>
+  <script src="js/accessibility.js"></script>
+  <script src="js/audio-enhancer.js"></script>
+  <script src="js/storage-manager.js"></script>
+  <script src="js/api-connector.js"></script>
+  <script src="js/history-manager.js"></script>
+  <script src="ui-manager.js"></script>
+  <script src="voice-player.js"></script>
+  <script>
+    // Função para processar com IA
+    async function processWithAI() {
+      const textInput = document.getElementById('speaker1Text');
+      const prompt = textInput ? textInput.value.trim() : '';
+      
+      if (!prompt) {
+        if (window.apiConnector) {
+          window.apiConnector.showNotification('⚠️ Digite um texto primeiro', 'error');
+        }
+        return;
+      }
+      
+      if (window.apiConnector) {
+        await window.apiConnector.processAndSpeak(prompt);
+      }
+    }
+    
+    // Inicialização completa
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        // Inicializar UI Manager
+        uiManager.setupSlider();
+        
+        // Inicializar Voice Player
+        await voicePlayer.init();
+        
+        // Carregar configurações salvas
+        if (window.storageManager) {
+          const settings = window.storageManager.loadVoiceSettings();
+          
+          const voiceSelect = document.getElementById('speaker1Voice');
+          const speedSlider = document.getElementById('tempSlider');
+          const qualitySelect = document.getElementById('audioQuality');
+          
+          if (voiceSelect) voiceSelect.value = settings.voice;
+          if (speedSlider) speedSlider.value = settings.speed;
+          if (qualitySelect) qualitySelect.value = settings.quality;
+          
+          const tempValue = document.getElementById('tempValue');
+          if (tempValue) tempValue.textContent = settings.speed + 'x';
+        }
+        
+        // Verificar API
+        if (window.apiConnector) {
+          const apiStatus = await window.apiConnector.checkAPIStatus();
+          if (!apiStatus) {
+            console.warn('⚠️ API não configurada');
+          }
+        }
+        
+        if (window.accessibilityManager) {
+          window.accessibilityManager.announceToScreenReader('Sistema carregado');
+        }
+        
+        console.log('🎤 Sistema Allinone inicializado!');
+        console.log('✅ Voz neural + IA + Histórico');
+        
+      } catch (error) {
+        console.error('Erro:', error);
+      }
+    });
+  </script>
+  
+  <style>
+    .button-container {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    
+    .ai-button, .history-button {
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+    
+    .ai-button {
+      background-color: #10b981;
+      color: white;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.2);
+    }
+    
+    .ai-button:hover {
+      background-color: #059669;
+      transform: translateY(-1px);
+    }
+    
+    .history-button {
+      background-color: #6366f1;
+      color: white;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
+    }
+    
+    .history-button:hover {
+      background-color: #4f46e5;
+      transform: translateY(-1px);
+    }
+  </style>
+</body>
+</html>
+   
